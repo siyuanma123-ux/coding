@@ -1,0 +1,49 @@
+{
+    "model": {
+        "ncct_channels": 1,
+        "cta_channels": 1,
+        "ctp_channels": 1,
+        "feature_size": 48,
+        "num_classes": 2,
+        "dropout_rate": 0.1
+    },
+    "training": {
+        "max_epochs": 300,
+        "batch_size": 2,
+        "learning_rate": 1e-4,
+        "weight_decay": 1e-5,
+        "optimizer": "adamw",
+        "scheduler": "cosine",
+        "num_workers": 4,
+        "save_interval": 10
+    },
+    "data": {
+        "data_dir": "/path/to/your/data",
+        "input_size": [96, 96, 96],
+        "ctp_timepoints": 16,
+        "normalization": {
+            "ncct": {"mean": 0.0, "std": 1.0},
+            "cta": {"mean": 0.0, "std": 1.0},
+            "ctp": {"mean": 0.0, "std": 1.0}
+        }
+    },
+    "loss_weights": {
+        "lambda_seg": 2.0,
+        "lambda_det": 1.0,
+        "lambda_score": 1.0,
+        "lambda_consistency": 1.0
+    },
+    "augmentation": {
+        "rotation_range": 15,
+        "flip_probability": 0.5,
+        "noise_std": 0.01,
+        "brightness_range": 0.1,
+        "contrast_range": 0.1
+    },
+    "evaluation": {
+        "dice_threshold": 0.5,
+        "lvo_threshold": 0.5,
+        "score_threshold": 0.5,
+        "metrics": ["dice", "hausdorff", "sensitivity", "specificity"]
+    }
+}
